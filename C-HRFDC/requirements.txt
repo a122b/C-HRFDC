@@ -1,0 +1,6 @@
+pillow
+tqdm
+pyyaml
+numpy
+torch>=2.1
+torchvision>=0.16

@@ -1,0 +1,24 @@
+project_name: adv_imagenet_freq_detector
+dataset:
+  name: imagenet100
+  train_dir: data/imagenet100/train
+  label_map: data/imagenet100/label_map.json
+  num_classes: 100
+  seed: 2025
+split:
+  reference_per_class: 300
+  threshold_per_class: 100
+  test_per_class: 100
+model:
+  name: resnet34
+  layer: layer2
+detector:
+  k: 20
+  target_fprs: [0.01, 0.05, 0.10]
+output:
+  feature_bank: outputs/resnet34/bank.pt
+  calibration: outputs/resnet34/calibration.json
+  class_list_file: data/imagenet100_classes.txt
+  split_file: outputs/splits/imagenet100_split.json
+  correct_clean_file: outputs/filtered/resnet34/correct_clean.json
+  mapping_file: outputs/mappings/local_to_imagenet1k_resnet34.json
